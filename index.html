@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Abay Bingo Demo</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#071b12;
+    color:white;
+}
+
+.header{
+    padding:20px;
+    background:#0d2b1c;
+    text-align:center;
+    border-bottom:1px solid #245b3c;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+}
+
+.balance{
+    margin-top:8px;
+    color:#8cff9b;
+}
+
+.container{
+    padding:18px;
+    max-width:600px;
+    margin:auto;
+}
+
+.banner{
+    background:linear-gradient(
+        135deg,
+        #155c36,
+        #092719
+    );
+
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+}
+
+.banner h2{
+    margin-bottom:8px;
+}
+
+.prize{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:12px;
+}
+
+.room{
+    background:#0d2b1c;
+    border:1px solid #245b3c;
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:12px;
+}
+
+.room-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.bet{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.status{
+    color:#65ff83;
+    font-size:13px;
+}
+
+.room-info{
+    color:#b7c9bf;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:#20c766;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+.hidden{
+    display:none;
+}
+
+.back{
+    background:#254a36;
+    margin-bottom:15px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.card{
+    background:#0d2b1c;
+    padding:18px;
+    border-radius:14px;
+    border:1px solid #245b3c;
+    text-align:center;
+}
+
+.card strong{
+    display:block;
+    margin-bottom:8px;
+}
+
+.board{
+    margin-top:18px;
+    background:#0d2b1c;
+    padding:15px;
+    border-radius:16px;
+}
+
+.board-title{
+    text-align:center;
+    font-size:25px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.numbers{
+    display:grid;
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap:7px;
+}
+
+.number{
+    aspect-ratio:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#193b29;
+
+    border-radius:8px;
+
+    font-weight:bold;
+}
+
+.called{
+    background:#20c766;
+}
+
+.menu{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+
+    background:#0d2b1c;
+
+    border-top:1px solid #245b3c;
+
+    display:flex;
+    justify-content:space-around;
+
+    padding:10px;
+}
+
+.menu button{
+    background:transparent;
+    font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+🎱 ABAY BINGO
+</div>
+
+<div class="balance">
+🪙 Demo Balance:
+<span id="balance">500</span>
+</div>
+
+</div>
+
+
+<div class="container">
+
+<!-- HOME -->
+
+<div id="home">
+
+<div class="banner">
+
+<h2>
+🎉 ሳምንታዊ አሸናፊዎች
+</h2>
+
+<div>
+ዋና ቢንጎ
+</div>
+
+<div class="prize">
+🏆 20,000 Demo Coins
+</div>
+
+</div>
+
+
+<h3>
+🎮 Game Rooms
+</h3>
+
+<br>
+
+
+<div id="rooms"></div>
+
+</div>
+
+
+<!-- CARTELA -->
+
+<div id="cartela" class="hidden">
+
+<button
+class="back"
+onclick="showHome()">
+
+← Back
+
+</button>
+
+<h2>
+🎫 Choose Cartela
+</h2>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+<strong>Cartela 01</strong>
+B I N G O
+<button onclick="joinGame(1)">
+SELECT
+</button>
+</div>
+
+<div class="card">
+<strong>Cartela 02</strong>
+B I N G O
+<button onclick="joinGame(2)">
+SELECT
+</button>
+</div>
+
+<div class="card">
+<strong>Cartela 03</strong>
+B I N G O
+<button onclick="joinGame(3)">
+SELECT
+</button>
+</div>
+
+<div class="card">
+<strong>Cartela 04</strong>
+B I N G O
+<button onclick="joinGame(4)">
+SELECT
+</button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- GAME -->
+
+<div id="game" class="hidden">
+
+<h2>
+🎮 Bingo Game
+</h2>
+
+<br>
+
+<div>
+Selected Cartela:
+<span id="selectedCard">
+01
+</span>
+</div>
+
+
+<div class="board">
+
+<div class="board-title">
+🎲 Numbers
+</div>
+
+<div
+class="numbers"
+id="numbers">
+</div>
+
+</div>
+
+<br>
+
+<button
+onclick="callNumber()">
+
+🎲 Call Number
+
+</button>
+
+<br><br>
+
+<button
+onclick="bingo()">
+
+🏆 BINGO!
+
+</button>
+
+</div>
+
+
+<!-- WALLET -->
+
+<div id="wallet" class="hidden">
+
+<h2>
+🪙 Demo Wallet
+</h2>
+
+<br>
+
+<div class="room">
+
+Balance
+
+<h1>
+🪙 <span id="walletBalance">
+500
+</span>
+</h1>
+
+<br>
+
+⚠️ Demo Coins only
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="menu">
+
+<button onclick="showHome()">
+🏠 Home
+</button>
+
+<button onclick="showCartela()">
+🎫 Cartela
+</button>
+
+<button onclick="showWallet()">
+🪙 Wallet
+</button>
+
+</div>
+
+
+<script>
+
+let balance = 500;
+
+let selectedRoom = 0;
+
+let selectedCard = 0;
+
+let called = [];
+
+
+const rooms = [
+    10,
+    20,
+    50,
+    80,
+    100,
+    150,
+    300
+];
+
+
+function loadRooms(){
+
+    const container =
+        document.getElementById(
+            "rooms"
+        );
+
+    container.innerHTML = "";
+
+
+    rooms.forEach(
+        (amount,index)=>{
+
+            const running =
+                index === 0;
+
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+            div.className =
+                "room";
+
+
+            div.innerHTML = `
+
+                <div class="room-top">
+
+                    <div class="bet">
+                        🪙 ${amount}
+                    </div>
+
+                    <div class="status">
+
+                        ${running
+                        ? "🟢 RUNNING"
+                        : "🟡 WAITING"}
+
+                    </div>
+
+                </div>
+
+                <div class="room-info">
+
+                    JACKPOT
+                    ${Math.floor(
+                        Math.random()*400
+                    )}
+                    / 500 Demo Coins
+
+                </div>
+
+                <button
+                    onclick="selectRoom(${amount})">
+
+                    JOIN
+
+                </button>
+
+            `;
+
+            container.appendChild(div);
+
+        }
+    );
+
+}
+
+
+function selectRoom(amount){
+
+    selectedRoom = amount;
+
+    showCartela();
+
+}
+
+
+function joinGame(card){
+
+    if(balance < selectedRoom){
+
+        alert(
+            "❌ Demo Coins not enough!"
+        );
+
+        return;
+
+    }
+
+
+    balance -= selectedRoom;
+
+    selectedCard = card;
+
+
+    document.getElementById(
+        "balance"
+    ).innerText = balance;
+
+
+    document.getElementById(
+        "walletBalance"
+    ).innerText = balance;
+
+
+    document.getElementById(
+        "selectedCard"
+    ).innerText =
+        String(card).padStart(
+            2,
+            "0"
+        );
+
+
+    showGame();
+
+}
+
+
+function createNumbers(){
+
+    const container =
+        document.getElementById(
+            "numbers"
+        );
+
+    container.innerHTML = "";
+
+
+    for(
+        let i=1;
+        i<=75;
+        i++
+    ){
+
+        const n =
+            document.createElement(
+                "div"
+            );
+
+        n.className =
+            "number";
+
+        n.id =
+            "num"+i;
+
+        n.innerText = i;
+
+        container.appendChild(n);
+
+    }
+
+}
+
+
+function callNumber(){
+
+    if(
+        called.length >= 75
+    ){
+
+        alert(
+            "All numbers called!"
+        );
+
+        return;
+
+    }
+
+
+    let number;
+
+
+    do{
+
+        number =
+            Math.floor(
+                Math.random()*75
+            ) + 1;
+
+    }
+    while(
+        called.includes(number)
+    );
+
+
+    called.push(number);
+
+
+    document.getElementById(
+        "num"+number
+    ).classList.add(
+        "called"
+    );
+
+
+    alert(
+        "🎲 Called Number: "
+        + number
+    );
+
+}
+
+
+function bingo(){
+
+    alert(
+        "🏆 BINGO!\n\n"
+        + "Demo Winner!"
+    );
+
+}
+
+
+function hideAll(){
+
+    document.getElementById(
+        "home"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "cartela"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "game"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "wallet"
+    ).classList.add("hidden");
+
+}
+
+
+function showHome(){
+
+    hideAll();
+
+    document.getElementById(
+        "home"
+    ).classList.remove(
+        "hidden"
+    );
+
+}
+
+
+function showCartela(){
+
+    hideAll();
+
+    document.getElementById(
+        "cartela"
+    ).classList.remove(
+        "hidden"
+    );
+
+}
+
+
+function showGame(){
+
+    hideAll();
+
+    document.getElementById(
+        "game"
+    ).classList.remove(
+        "hidden"
+    );
+
+}
+
+
+function showWallet(){
+
+    hideAll();
+
+    document.getElementById(
+        "wallet"
+    ).classList.remove(
+        "hidden"
+    );
+
+}
+
+
+loadRooms();
+
+createNumbers();
+
+</script>
+
+</body>
+</html>
